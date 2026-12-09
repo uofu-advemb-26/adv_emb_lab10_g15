@@ -1,18 +1,18 @@
 # This is the main binary. List your C files here.
-add_executable(sleep_blink
-    led_sleep.c
+add_executable(thread_blink
+    led_thread.c
     )
 
-pico_set_program_name(sleep_blink "test")
-pico_set_program_version(sleep_blink "0.1")
+pico_set_program_name(thread_blink "test")
+pico_set_program_version(thread_blink "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB.
 # These are mutually exclusive, only set one.
-pico_enable_stdio_uart(sleep_blink 1)
-pico_enable_stdio_usb(sleep_blink 0)
+pico_enable_stdio_uart(thread_blink 1)
+pico_enable_stdio_usb(thread_blink 0)
 
 # Add the libraries to the build
-target_link_libraries(sleep_blink PRIVATE
+target_link_libraries(thread_blink PRIVATE
   pico_stdlib
   pico_multicore
   pico_async_context_freertos
@@ -23,16 +23,16 @@ target_link_libraries(sleep_blink PRIVATE
 # variable will be set and the wireless libraries added.
 if(PICO_CYW43_SUPPORTED)
     # For led support on pico_w
-    target_link_libraries(sleep_blink PRIVATE
+    target_link_libraries(thread_blink PRIVATE
         pico_cyw43_arch_none
     )
 endif()
 
 # Another pico macro which generates the uf2 file in addition to the elf
-pico_add_extra_outputs(sleep_blink)
+pico_add_extra_outputs(thread_blink)
 
 find_program(OPENOCD openocd)
 find_program(PICOTOOL picotool)
 
-add_custom_target(flash ${PICOTOOL} load -f $<TARGET_FILE:sleep_blink> DEPENDS sleep_blink)
-add_custom_target(openocd_flash ${OPENOCD} -s ${OPENOCD_PATH} -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c 'adapter speed 5000' -c program "$<TARGET_FILE:sleep_blink>" verify reset exit' DEPENDS sleep_blink)
+add_custom_target(flash ${PICOTOOL} load -f $<TARGET_FILE:thread_blink> DEPENDS thread_blink)
+add_custom_target(openocd_flash ${OPENOCD} -s ${OPENOCD_PATH} -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c 'adapter speed 5000' -c program "$<TARGET_FILE:thread_blink>" verify reset exit' DEPENDS thread_blink)
