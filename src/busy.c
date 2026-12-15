@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
 #include "pico/multicore.h"
+#pragma GCC optimize ("O0")
 
 int main( void )
 {
