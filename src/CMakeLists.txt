@@ -1,18 +1,18 @@
 # This is the main binary. List your C files here.
-add_executable(sleep_alarm
-    sleep_alarm.c
+add_executable(dormant
+    dormant.c
     )
 
-pico_set_program_name(sleep_alarm "test")
-pico_set_program_version(sleep_alarm "0.1")
+pico_set_program_name(dormant "test")
+pico_set_program_version(dormant "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB.
 # These are mutually exclusive, only set one.
-pico_enable_stdio_uart(sleep_alarm 1)
-pico_enable_stdio_usb(sleep_alarm 0)
+pico_enable_stdio_uart(dormant 1)
+pico_enable_stdio_usb(dormant 0)
 
 # Add the libraries to the build
-target_link_libraries(sleep_alarm PRIVATE
+target_link_libraries(dormant PRIVATE
   pico_stdlib
   hardware_sleep
 )
@@ -21,16 +21,16 @@ target_link_libraries(sleep_alarm PRIVATE
 # variable will be set and the wireless libraries added.
 if(PICO_CYW43_SUPPORTED)
     # For led support on pico_w
-    target_link_libraries(sleep_alarm PRIVATE
+    target_link_libraries(dormant PRIVATE
         pico_cyw43_arch_none
     )
 endif()
 
 # Another pico macro which generates the uf2 file in addition to the elf
-pico_add_extra_outputs(sleep_alarm)
+pico_add_extra_outputs(dormant)
 
 find_program(OPENOCD openocd)
 find_program(PICOTOOL picotool)
 
-add_custom_target(flash ${PICOTOOL} load -f $<TARGET_FILE:sleep_alarm> DEPENDS sleep_alarm)
-add_custom_target(openocd_flash ${OPENOCD} -s ${OPENOCD_PATH} -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c 'adapter speed 5000' -c program "$<TARGET_FILE:sleep_alarm>" verify reset exit' DEPENDS sleep_alarm)
+add_custom_target(flash ${PICOTOOL} load -f $<TARGET_FILE:dormant> DEPENDS dormant)
+add_custom_target(openocd_flash ${OPENOCD} -s ${OPENOCD_PATH} -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c 'adapter speed 5000' -c program "$<TARGET_FILE:dormant>" verify reset exit' DEPENDS dormant)

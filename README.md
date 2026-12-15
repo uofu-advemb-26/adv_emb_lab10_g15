@@ -1,7 +1,7 @@
 # NOTES
 Wake enable and Sleep Enable reset to 1, so at a default state that are enabled.
 
-# Activity 1 LED blinking with sleep_ms (500)
+# Activity 1 LED (1k ohm) blinking with sleep_ms (500)
 We are seeing a nominal 20 mA which is about 100 mW of power consumed 
 
 # LED blinking with a thread
@@ -12,3 +12,11 @@ We are seeing a consistant 20 mA which is about 100 mW of power consumed
 
 # Interrupt
 at a 1 kHz wave we see a nominal current of 0.3 mA, another frquency we tried was 50 kHz and there we see a nominal current draw of 34 mA 
+
+# sleep_alarm
+with the sleep demo we see when it is awake we are drawing around 17 mA, and when it is asleep we are drawing ~1 mA. this means when we are awake we are drawing 85 mW of power.
+
+# dormant
+with the dormant code we see that it will go into a sleep mode that draws ~1 mA of current so no current. But when we apply a rising edge we wake up and begin to draw 17mA of current which gives us 85 mW of power draw
+
+
